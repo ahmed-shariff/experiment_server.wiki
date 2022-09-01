@@ -30,9 +30,9 @@ I am using poetry throughout, but one can use their choice python environment.
 ```sh
 poetry run experiment-server generate-config-json /Assets/study1_config.toml --participant-range 5`
 ```
-    Again, poetry used here, remove/replace `poetry run` accordingly if you are using a different approach to managing python envs.
+   Again, poetry used here, remove/replace `poetry run` accordingly if you are using a different approach to managing python envs.
 
-    The above would generate configs for 5 participants (consider the scenario where the configs have to be counterbalanced.)
+   The above would generate configs for 5 participants (consider the scenario where the configs have to be counterbalanced.)
 
   Below is an example script with UXF using the option 1 above (which is also the one that needs the most work, hence).
 
@@ -77,7 +77,7 @@ namespace SampleProject.study1
                 Debug.Log($"Starting session");
                 // Get participant index and start session
                 (int participant_index, int config_length) data = JsonConvert.DeserializeObject<(int participant_index, int config_length)>(jsonText);
-                Session.instance.Begin("hpuiPredicitveModel.study1", $"{data.participant_index}");
+                Session.instance.Begin("SampleProject.study1", $"{data.participant_index}");
             }));
         }
         #endregion
