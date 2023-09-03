@@ -6,7 +6,7 @@ For now I am documenting how I am setting up configs to use in Unity project. Th
 ```
 This way you don't have to deal with the pesky meta files for anything in the above directories.
 
-2. Copy in the `sample_config.toml` into a new config in the `Assets` directory created and add the configurations I intend to use. (Here I am renaming it to study_config.toml)
+2. Copy the `sample_config.toml` into a new config in the `Assets` directory created and add the configurations I intend to use. (Here I am renaming it to study_config.toml)
 ```sh
 <unity-project-root>/External/Assets/study_config.toml
 ```
@@ -15,26 +15,27 @@ This way you don't have to deal with the pesky meta files for anything in the ab
 
 4. Add `experiment-server` as a project dependency (during the `init` process, editing the `pyproject.toml` file or using `poetry add`.
 
-5. (optional) create a `run.bat`/`run.sh` file in the `External` directory with the following, so that I have to type alot less whenever I want to spin up the experiment-server
+5. (optional) create a `run.bat`/`run.sh` file in the `External` directory with the following, so that I have to type a lot less whenever I want to spin up the experiment-server
 ```sh
 poetry run experiment-server run /Assets/study1_config.toml -i 1
 ```
-I use the `-i 1` when I am developing, usually get rid of it when I start piloting.
+I use the `-i 1` when I am developing, and usually get rid of it when I start piloting.
 
 I am using poetry throughout, but one can use their choice python environment.
 
-6. Now that the config is set up, I'd add a Component in unity to get the above information. There are several ways I could interface with the experiment-server:
+6. Now that the config is set up, I'd add a Component in Unity to get the above information. There are several ways I could interface with the experiment-server:
   - Query for the next block at the end of each block
   - Get the complete config at the beginning of the session.
-  - Use `experiment-server generate-config-json` (See [docs](https://github.com/ahmed-shariff/experiment_server#generate-expanded-config-files) for more info. Then load the generated configs into unity. For example, configs can be written to `<unity-project-root>/Assets/StreamingAssets/`, which is a location used by UXF to load settings. Note that UXF's "settings" and "configs"/"configurations" in experiment-server are the same thing. The following is an example of how to do that:
+  - Use `experiment-server generate-config-json` (See [docs](https://github.com/ahmed-shariff/experiment_server#generate-expanded-config-files) for more info. Then load the generated configs into Unity. For example, configs can be written to `<unity-project-root>/Assets/StreamingAssets/`, which is a location used by UXF to load settings. Note that UXF's "settings" and "configs"/"configurations" in experiment-server are the same thing. The following is an example of how to do that:
 ```sh
 poetry run experiment-server generate-config-json /Assets/study1_config.toml --participant-range 5`
 ```
-   Again, poetry used here, remove/replace `poetry run` accordingly if you are using a different approach to managing python envs.
+   Again, poetry is used here, remove/replace `poetry run` accordingly if you are using a different approach to managing python envs.
 
    The above would generate configs for 5 participants (consider the scenario where the configs have to be counterbalanced.)
 
-  Below is an example script with UXF using the option 1 above (which is also the one that needs the most work, hence).
+   Below is an example script with UXF using option 1 above (which is also the one that needs the most work, hence).
+   A more elaborate version of this is available as a package at [ovi-lab/UXF-extensions](https://github.com/ovi-lab/UXF-extensions/). 
 
 ```c#
 using System.Collections;
